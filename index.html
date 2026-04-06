@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataPeople — AI HR Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #FFF0F5;
+  --bg2:        #FFE4F0;
+  --surface:    #ffffff;
+  --primary:    #FF69B4;
+  --accent:     #FF1493;
+  --secondary:  #FFB6C1;
+  --text:       #4A4A4A;
+  --muted:      #8B6B7A;
+  --gradient:   linear-gradient(135deg, #FF69B4, #FF1493);
+  --shadow:     0 8px 32px rgba(255, 105, 180, 0.15);
+  --shadow-h:   0 16px 48px rgba(255, 105, 180, 0.25);
+  --r-card:     16px;
+  --r-btn:      12px;
+  --r-section:  24px;
+  --font-h:     'Comfortaa', sans-serif;
+  --font-b:     'Nunito', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 24px rgba(255, 105, 180, 0.12);
+}
+.logo {
+  font-family: var(--font-h);
+  font-weight: 700; font-size: 1.15rem;
+  color: var(--primary);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.logo-dot {
+  width: 8px; height: 8px;
+  background: var(--gradient); border-radius: 50%;
+  animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(1.5)} }
+
+.nav-demo {
+  font-family: var(--font-b); font-size: .9rem; font-weight: 700;
+  color: #fff; background: var(--gradient);
+  border: none; padding: .6rem 1.5rem; border-radius: var(--r-btn);
+  cursor: pointer; transition: all .3s; text-decoration: none;
+  display: inline-block; box-shadow: var(--shadow);
+}
+.nav-demo:hover { box-shadow: var(--shadow-h); transform: translateY(-2px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 9rem 2rem 6rem;
+  background: linear-gradient(160deg, #FFF0F5 0%, #FFE4F0 60%, #FFD6E8 100%);
+}
+/* decorative soft circles */
+.hero::before {
+  content: '';
+  position: absolute; top: -120px; right: -80px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,105,180,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -60px;
+  width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,20,147,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1160px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  border: 1.5px solid rgba(255, 105, 180, 0.3);
+  background: rgba(255, 105, 180, 0.1);
+  color: var(--accent);
+  font-size: .75rem; font-weight: 700;
+  font-family: var(--font-b);
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .38rem .9rem; border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+h1 {
+  font-family: var(--font-h);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1.12;
+  margin-bottom: 1.4rem;
+  color: var(--text);
+}
+h1 .ac {
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.08rem; color: var(--muted);
+  line-height: 1.72; max-width: 460px;
+  margin-bottom: 2.4rem; font-weight: 400;
+}
+.hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+
+.btn-pri {
+  font-family: var(--font-b); font-weight: 700; font-size: .95rem;
+  color: #fff; background: var(--gradient);
+  border: none; padding: .9rem 2.2rem; border-radius: var(--r-btn);
+  cursor: pointer; transition: all .3s; text-decoration: none; display: inline-block;
+  box-shadow: var(--shadow);
+}
+.btn-pri:hover { box-shadow: var(--shadow-h); transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: var(--font-b); font-size: .9rem; font-weight: 600;
+  color: var(--primary); background: rgba(255,105,180,.08);
+  border: 1.5px solid rgba(255,105,180,.3);
+  padding: .9rem 1.8rem; border-radius: var(--r-btn);
+  cursor: pointer; transition: all .3s; text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { background: rgba(255,105,180,.15); border-color: var(--primary); }
+
+/* ── Hero Visual ── */
+.hero-visual { position: relative; height: 430px; }
+
+.dcard {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 105, 180, 0.15);
+  border-radius: var(--r-card);
+  padding: 1.2rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+.dcard.main  { top: 16px; left: 0; right: 55px;   animation: fl1 6.5s ease-in-out infinite; }
+.dcard.sec   { bottom: 30px; right: 0; left: 70px; animation: fl2 7.5s ease-in-out infinite; }
+.dcard.mini  { top: 50%; right: 8px; transform: translateY(-50%); animation: fl3 5.5s ease-in-out infinite; width: 148px; }
+
+@keyframes fl1 { 0%,100%{transform:translateY(0) rotate(-.4deg)} 50%{transform:translateY(-10px) rotate(.4deg)} }
+@keyframes fl2 { 0%,100%{transform:translateY(0) rotate(.3deg)}  50%{transform:translateY(-8px)  rotate(-.3deg)} }
+@keyframes fl3 { 0%,100%{transform:translateY(-50%) rotate(-1deg)} 50%{transform:translateY(calc(-50% - 11px)) rotate(1deg)} }
+
+.clabel {
+  font-family: var(--font-b); font-size: .66rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: .75rem; font-weight: 600;
+}
+.risk-list { display: flex; flex-direction: column; gap: .48rem; }
+.risk-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.risk-name { font-size: .8rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbadge {
+  font-family: var(--font-b); font-size: .68rem; font-weight: 700;
+  padding: .18rem .5rem; border-radius: 100px; white-space: nowrap;
+}
+.rh { background: rgba(255,20,147,.1); color: var(--accent); border: 1px solid rgba(255,20,147,.25); }
+.rm { background: rgba(255,105,180,.1); color: var(--primary); border: 1px solid rgba(255,105,180,.3); }
+
+.metric-row { display: flex; align-items: baseline; gap: .45rem; margin-bottom: .25rem; }
+.mbig  { font-family: var(--font-h); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--accent); }
+.mchng { font-family: var(--font-b); font-size: .76rem; font-weight: 700; color: var(--primary); }
+.mdesc { font-size: .76rem; color: var(--muted); }
+.sparkline {
+  margin-top: .85rem; display: flex; align-items: flex-end; gap: 3px; height: 30px;
+}
+.sb { flex: 1; background: rgba(255,105,180,.15); border-radius: 4px; border-top: 1.5px solid rgba(255,105,180,.3); }
+.sb.on { background: rgba(255,20,147,.25); border-top-color: var(--accent); }
+
+.alert-row { display: flex; align-items: center; gap: .6rem; }
+.alert-ico {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(255,105,180,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; flex-shrink: 0;
+}
+.alert-txt { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.alert-txt strong { color: var(--accent); font-weight: 700; }
+
+/* ── STATS ── */
+.stats {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 3.5rem 2rem;
+}
+.stats-inner {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-h); font-size: 2.8rem;
+  font-weight: 700; line-height: 1;
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: .4rem;
+}
+.stat-lbl { font-size: .85rem; color: var(--muted); line-height: 1.45; font-weight: 600; }
+
+/* ── FEATURES ── */
+.features { padding: 7rem 2rem; }
+.sec-inner { max-width: 1160px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-b); font-size: .75rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--primary); margin-bottom: .7rem; font-weight: 700;
+}
+.sec-title {
+  font-family: var(--font-h);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 700; line-height: 1.2;
+  max-width: 520px; margin-bottom: 3rem; color: var(--text);
+}
+.fgrid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 1.5rem;
+}
+.fcard {
+  background: var(--surface);
+  border: 1.5px solid rgba(255, 105, 180, 0.12);
+  border-radius: var(--r-card);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  position: relative; transition: all .3s;
+}
+.fcard:hover { box-shadow: var(--shadow-h); transform: translateY(-4px); }
+.ficon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,105,180,.15), rgba(255,20,147,.1));
+  border: 1.5px solid rgba(255,105,180,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+}
+.ftitle {
+  font-family: var(--font-h); font-size: 1.08rem;
+  font-weight: 700; margin-bottom: .65rem; color: var(--text);
+}
+.fdesc { font-size: .9rem; color: var(--muted); line-height: 1.68; }
+.ftag {
+  display: inline-block; margin-top: 1.2rem;
+  font-family: var(--font-b); font-size: .7rem; font-weight: 700;
+  color: var(--accent); background: rgba(255,20,147,.08);
+  border: 1px solid rgba(255,20,147,.2);
+  padding: .28rem .75rem; border-radius: 100px;
+}
+
+/* ── PHOTO SECTION ── */
+.photo-section { padding: 5rem 2rem; background: var(--bg); }
+.photo-section .sec-inner { display: flex; align-items: center; gap: 4rem; }
+.photo-text { flex: 1; }
+.photo-text h2 {
+  font-family: var(--font-h); font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700; color: var(--text); margin-bottom: 1rem; line-height: 1.2;
+}
+.photo-text p { font-size: 1rem; color: var(--muted); line-height: 1.72; }
+.photo-img-wrap {
+  flex: 1.2; border-radius: var(--r-section);
+  overflow: hidden; box-shadow: var(--shadow-h);
+  border: 2px solid rgba(255,105,180,.12);
+}
+.photo-img-wrap img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) {
+  .photo-section .sec-inner { flex-direction: column; }
+}
+
+/* ── LOGOS ── */
+.logos { padding: 4rem 2rem; background: var(--bg2); }
+.logos-in { max-width: 1160px; margin: 0 auto; text-align: center; }
+.logos-lbl {
+  font-size: .78rem; color: var(--muted);
+  letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--font-b); font-weight: 700; margin-bottom: 2rem;
+}
+.logos-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.lph {
+  font-family: var(--font-h); font-weight: 700;
+  font-size: .95rem; color: var(--secondary);
+  opacity: .7; transition: opacity .25s;
+  cursor: default;
+}
+.lph:hover { opacity: 1; color: var(--primary); }
+
+/* ── TESTIMONIAL ── */
+.testimonial {
+  padding: 7rem 2rem;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+}
+.tcard {
+  max-width: 800px; margin: 0 auto;
+  background: var(--surface);
+  border: 1.5px solid rgba(255, 105, 180, 0.15);
+  border-radius: var(--r-section);
+  padding: 3.5rem;
+  position: relative; text-align: center;
+  box-shadow: var(--shadow);
+}
+.tcard::before {
+  content: '\201C';
+  position: absolute; top: -.4rem; left: 2.5rem;
+  font-family: var(--font-h); font-size: 8rem; line-height: 1;
+  color: var(--primary); opacity: .15;
+}
+.stars { margin-bottom: 1.4rem; color: #f5a623; font-size: 1rem; letter-spacing: .12em; }
+.tquote {
+  font-family: var(--font-b);
+  font-size: 1.18rem; font-weight: 400; font-style: italic;
+  line-height: 1.72; color: var(--text); margin-bottom: 2rem;
+  position: relative; z-index: 1;
+}
+.tquote .hl { color: var(--accent); font-style: normal; font-weight: 700; }
+.tauthor { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.tavatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gradient);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-h); font-weight: 700;
+  font-size: 1rem; color: #fff; flex-shrink: 0;
+}
+.taname { font-weight: 700; font-size: .95rem; text-align: left; color: var(--text); }
+.tarole { font-size: .8rem; color: var(--muted); text-align: left; }
+
+/* ── CTA FORM ── */
+.cta {
+  padding: 8rem 2rem;
+  background: linear-gradient(135deg, #FF69B4, #FF1493);
+  position: relative; overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(255,255,255,.06); pointer-events: none;
+}
+.cta::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,.06); pointer-events: none;
+}
+.cta-in {
+  max-width: 620px; margin: 0 auto;
+  text-align: center; position: relative; z-index: 1;
+}
+.cta-in .eyebrow { color: rgba(255,255,255,.75); }
+.cta-in h2 {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: .9rem; color: #fff;
+}
+.cta-sub { color: rgba(255,255,255,.85); font-size: 1rem; margin-bottom: 2.8rem; }
+
+.form-card {
+  background: #fff;
+  border-radius: var(--r-section);
+  padding: 2.5rem;
+  text-align: left;
+  box-shadow: 0 24px 64px rgba(180, 0, 80, 0.2);
+}
+.fgrp { margin-bottom: 1.2rem; }
+.flbl {
+  display: block; font-size: .8rem; color: var(--muted); font-weight: 700;
+  margin-bottom: .38rem; font-family: var(--font-b); letter-spacing: .02em;
+}
+.finput {
+  width: 100%; background: var(--bg);
+  border: 1.5px solid rgba(255,105,180,.2); border-radius: var(--r-btn);
+  color: var(--text); font-family: var(--font-b);
+  font-size: .95rem; padding: .75rem 1rem;
+  transition: border-color .3s, box-shadow .3s; outline: none;
+  -webkit-appearance: none;
+}
+.finput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255,105,180,.15);
+  background: #fff;
+}
+.finput::placeholder { color: var(--secondary); }
+.fsubmit {
+  width: 100%; font-family: var(--font-b);
+  font-weight: 700; font-size: 1rem;
+  color: #fff; background: var(--gradient);
+  border: none; padding: 1rem; border-radius: var(--r-btn);
+  cursor: pointer; transition: all .3s; margin-top: .4rem;
+  box-shadow: var(--shadow);
+}
+.fsubmit:hover { box-shadow: var(--shadow-h); transform: translateY(-2px); }
+.fsubmit:active { transform: translateY(0); }
+.fsubmit:disabled { cursor: default; opacity: .75; }
+.fnote { text-align: center; font-size: .76rem; color: var(--muted); margin-top: .85rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  padding: 2rem; text-align: center;
+  font-size: .82rem; color: var(--muted);
+  border-top: 1.5px solid rgba(255,105,180,.12);
+}
+footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+footer a:hover { color: var(--accent); }
+
+/* ── YUNI MASCOT ── */
+.yuni {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  font-size: 72px; line-height: 1;
+  cursor: default; z-index: 999;
+  display: flex; flex-direction: column; align-items: center;
+  animation: yuniFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 20px rgba(255,105,180,.35));
+}
+.yuni-label {
+  font-family: var(--font-b);
+  font-size: 11px; font-weight: 700;
+  color: var(--primary);
+  margin-top: 4px;
+  background: rgba(255,255,255,.9);
+  padding: 2px 8px; border-radius: 100px;
+  box-shadow: var(--shadow);
+}
+@keyframes yuniFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ── TIMELINE (2 weeks) ── */
+.timeline { padding: 5rem 2rem; background: var(--surface); }
+.timeline-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+  margin-top: 2.5rem;
+}
+.tl-step {
+  background: var(--bg);
+  border: 1.5px solid rgba(255,105,180,.15);
+  border-radius: var(--r-card);
+  padding: 2rem;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.tl-step::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient); border-radius: var(--r-card) var(--r-card) 0 0;
+}
+.tl-days {
+  font-family: var(--font-h); font-size: .75rem; font-weight: 700;
+  color: var(--accent); letter-spacing: .05em; text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.tl-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+.tl-title { font-family: var(--font-h); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; }
+.tl-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+@media (max-width: 900px) { .timeline-grid { grid-template-columns: 1fr; } }
+
+/* ── ROI CALCULATOR ── */
+.roi-calc { padding: 6rem 2rem; background: var(--bg2); }
+.roi-inner {
+  max-width: 860px; margin: 0 auto;
+  background: var(--surface); border-radius: var(--r-section);
+  padding: 3rem; box-shadow: var(--shadow-h);
+  border: 1.5px solid rgba(255,105,180,.12);
+}
+.roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+.roi-inputs { display: flex; flex-direction: column; gap: 1.2rem; }
+.roi-results {
+  background: var(--bg);
+  border-radius: var(--r-card);
+  padding: 1.8rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+  border: 1.5px solid rgba(255,105,180,.15);
+}
+.roi-result-row { display: flex; flex-direction: column; gap: .2rem; }
+.roi-result-lbl { font-size: .78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.roi-result-val {
+  font-family: var(--font-h); font-size: 1.6rem; font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.roi-result-val.small { font-size: 1.15rem; }
+.roi-divider { border: none; border-top: 1px solid rgba(255,105,180,.15); margin: 0; }
+.roi-cta { margin-top: 1.5rem; text-align: center; }
+@media (max-width: 700px) { .roi-grid { grid-template-columns: 1fr; } }
+
+/* ── CASES ── */
+.cases { padding: 6rem 2rem; background: var(--bg); }
+.cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.case-card {
+  background: var(--surface);
+  border: 1.5px solid rgba(255,105,180,.12);
+  border-radius: var(--r-card);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: all .3s;
+}
+.case-card:hover { box-shadow: var(--shadow-h); transform: translateY(-4px); }
+.case-logo {
+  font-family: var(--font-h); font-size: 1rem; font-weight: 700;
+  color: var(--primary); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.case-logo span { font-size: 1.2rem; }
+.case-stat {
+  font-family: var(--font-h); font-size: 2rem; font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: .4rem;
+}
+.case-desc { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+.case-tag {
+  display: inline-block; margin-top: 1rem;
+  font-size: .7rem; font-weight: 700; color: var(--accent);
+  background: rgba(255,20,147,.08); border: 1px solid rgba(255,20,147,.2);
+  padding: .25rem .7rem; border-radius: 100px;
+}
+@media (max-width: 700px) { .cases-grid { grid-template-columns: 1fr; } }
+
+/* ── WHY DATAPEOPLE ── */
+.why { padding: 6rem 2rem; background: var(--bg2); }
+.why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.why-card {
+  background: var(--surface);
+  border: 1.5px solid rgba(255,105,180,.12);
+  border-radius: var(--r-card);
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  display: flex; gap: 1.1rem; align-items: flex-start;
+}
+.why-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: .1rem; }
+.why-title { font-family: var(--font-h); font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; }
+.why-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+@media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+
+/* ── INTEGRATIONS ── */
+.integrations { padding: 4rem 2rem; background: var(--surface); }
+.int-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;
+}
+.int-chip {
+  display: flex; align-items: center; gap: .5rem;
+  background: var(--bg);
+  border: 1.5px solid rgba(255,105,180,.15);
+  border-radius: 100px;
+  padding: .55rem 1.2rem;
+  font-family: var(--font-h); font-size: .88rem; font-weight: 700;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all .3s;
+}
+.int-chip:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+.int-chip-icon { font-size: 1rem; }
+.int-note { text-align: center; margin-top: 1.2rem; font-size: .8rem; color: var(--muted); }
+
+/* ── SCROLL ANIM ── */
+.fu {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.fu.vis { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .fgrid { grid-template-columns: 1fr; }
+  .logos-row { gap: 1.5rem; }
+}
+@media (max-width: 600px) {
+  nav { padding: 1rem 1.2rem; }
+  .stats-inner { gap: 1.2rem; }
+  .stat-num { font-size: 2.2rem; }
+  .form-card { padding: 1.6rem; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .tcard { padding: 2.2rem 1.6rem; }
+  .yuni { font-size: 52px; bottom: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    DataPeople
+  </div>
+  <a href="#demo" class="nav-demo">Получить демо</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <div class="hero-badge">AI HR Analytics</div>
+      <h1>Знайте всё<br>о своей<br><span class="ac">команде</span></h1>
+      <p class="hero-sub">Дашборды, предсказания и инсайты — узнайте, кто выгорает и кто уходит, раньше, чем это произойдёт. Первые результаты — через 2 недели.</p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn-pri">Запросить демо →</a>
+        <a href="#features" class="btn-ghost">Как это работает</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+
+      <!-- Risk card -->
+      <div class="dcard main">
+        <div class="clabel">Риск увольнения · Q2 2026</div>
+        <div class="risk-list">
+          <div class="risk-row">
+            <span class="risk-name">Алексей Морозов</span>
+            <span class="rbadge rh">высокий · 87%</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-name">Мария Петрова</span>
+            <span class="rbadge rh">высокий · 79%</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-name">Светлана Иванова</span>
+            <span class="rbadge rm">средний · 54%</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-name">Дмитрий Козлов</span>
+            <span class="rbadge rm">средний · 48%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turnover card -->
+      <div class="dcard sec">
+        <div class="clabel">Текучесть персонала</div>
+        <div class="metric-row">
+          <span class="mbig">12.4%</span>
+          <span class="mchng">↓ −3.8 пп</span>
+        </div>
+        <div class="mdesc">vs 16.2% в прошлом квартале</div>
+        <div class="sparkline">
+          <div class="sb" style="height:52%"></div>
+          <div class="sb" style="height:68%"></div>
+          <div class="sb" style="height:44%"></div>
+          <div class="sb" style="height:80%"></div>
+          <div class="sb" style="height:60%"></div>
+          <div class="sb" style="height:72%"></div>
+          <div class="sb on" style="height:38%"></div>
+        </div>
+      </div>
+
+      <!-- Alert mini -->
+      <div class="dcard mini">
+        <div class="alert-row">
+          <div class="alert-ico">⚡</div>
+          <div class="alert-txt"><strong>3 алерта</strong><br>сегодня</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item fu">
+      <div class="stat-num">78</div>
+      <div class="stat-lbl">компаний доверяют<br>DataPeople</div>
+    </div>
+    <div class="stat-item fu" style="transition-delay:.1s">
+      <div class="stat-num">−34%</div>
+      <div class="stat-lbl">снижение текучки<br>за первые 6 месяцев</div>
+    </div>
+    <div class="stat-item fu" style="transition-delay:.2s">
+      <div class="stat-num">2 нед</div>
+      <div class="stat-lbl">до первых<br>результатов</div>
+    </div>
+    <div class="stat-item fu" style="transition-delay:.3s">
+      <div class="stat-num">847K</div>
+      <div class="stat-lbl">сотрудников<br>в базе данных</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="sec-inner">
+    <div class="eyebrow">Быстрый старт</div>
+    <h2 class="sec-title fu">Первые результаты — через 2 недели, не через 3 месяца</h2>
+    <div class="timeline-grid">
+      <div class="tl-step fu">
+        <div class="tl-days">День 1–3</div>
+        <div class="tl-icon">⚡</div>
+        <div class="tl-title">Подключение данных</div>
+        <p class="tl-desc">Интеграция с вашими системами. Автоматическое сопоставление полей — 94% с первого раза, без участия IT-отдела.</p>
+      </div>
+      <div class="tl-step fu" style="transition-delay:.1s">
+        <div class="tl-days">День 4–10</div>
+        <div class="tl-icon">🔧</div>
+        <div class="tl-title">Калибровка модели</div>
+        <p class="tl-desc">AI адаптируется под специфику вашей компании, отрасли и структуру команд. Всё автоматически.</p>
+      </div>
+      <div class="tl-step fu" style="transition-delay:.2s">
+        <div class="tl-days">День 11–14</div>
+        <div class="tl-icon">✅</div>
+        <div class="tl-title">Первые инсайты</div>
+        <p class="tl-desc">Получаете зоны риска, рекомендации по удержанию и понедельничный дайджест — кто под угрозой и что делать.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="sec-inner">
+    <div class="eyebrow">Возможности</div>
+    <h2 class="sec-title fu">Видите проблемы раньше, чем они стали проблемами</h2>
+    <div class="fgrid">
+
+      <div class="fcard fu">
+        <div class="ficon">🔮</div>
+        <div class="ftitle">Прогноз увольнений</div>
+        <p class="fdesc">AI-модель анализирует десятки сигналов — активность, коммуникации, производительность — и выявляет зоны риска по командам и ролям за 90 дней до того, как люди начнут уходить.</p>
+        <span class="ftag">Accuracy 84%</span>
+      </div>
+
+      <div class="fcard fu" style="transition-delay:.1s">
+        <div class="ficon">🧠</div>
+        <div class="ftitle">Диагностика выгорания</div>
+        <p class="fdesc">Выявляем паттерны эмоционального истощения и снижения вовлечённости прежде, чем они превратятся в больничные, ошибки и потерю ключевой экспертизы.</p>
+        <span class="ftag">Real-time</span>
+      </div>
+
+      <div class="fcard fu" style="transition-delay:.15s">
+        <div class="ficon">💰</div>
+        <div class="ftitle">Экономия на текучке</div>
+        <p class="fdesc">Замена одного сотрудника стоит от 100% до 200% его годовой зарплаты. DataPeople помогает удержать ключевых людей до того, как они открыли HeadHunter.</p>
+        <span class="ftag">ROI в среднем 6×</span>
+      </div>
+
+      <div class="fcard fu" style="transition-delay:.25s">
+        <div class="ficon">📊</div>
+        <div class="ftitle">Живые дашборды</div>
+        <p class="fdesc">Все HR-метрики в одном месте: eNPS, производительность по командам, динамика настроений. Настраивайте под себя, делитесь с советом директоров за один клик.</p>
+        <span class="ftag">No-code</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO -->
+<section class="photo-section">
+  <div class="sec-inner">
+    <div class="photo-text fu">
+      <div class="eyebrow">Живая аналитика</div>
+      <h2>Реальные люди.<br>Реальные данные.</h2>
+      <p>DataPeople помогает HR-командам видеть за цифрами живых людей — и принимать решения, которые меняют жизни к лучшему.</p>
+    </div>
+    <div class="photo-img-wrap fu" style="transition-delay:.15s">
+      <img src="images/team-dashboard.jpg" alt="Команда HR-специалистов работает с DataPeople" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="roi-calc" id="roi">
+  <div class="roi-inner fu">
+    <div class="eyebrow">Посчитайте выгоду</div>
+    <h2 class="sec-title" style="max-width:100%;margin-bottom:0">Сколько вы теряете на текучке прямо сейчас?</h2>
+    <div class="roi-grid">
+      <div class="roi-inputs">
+        <div class="fgrp">
+          <label class="flbl" for="roi-emp">Количество сотрудников</label>
+          <input class="finput" type="number" id="roi-emp" placeholder="500" min="1" value="500">
+        </div>
+        <div class="fgrp">
+          <label class="flbl" for="roi-sal">Средняя зарплата (руб./мес.)</label>
+          <input class="finput" type="number" id="roi-sal" placeholder="80000" min="1" value="80000">
+        </div>
+        <div class="fgrp">
+          <label class="flbl" for="roi-turn">Текущая текучесть (%)</label>
+          <input class="finput" type="number" id="roi-turn" placeholder="15" min="0" max="100" step="0.1" value="15">
+        </div>
+      </div>
+      <div class="roi-results">
+        <div class="roi-result-row">
+          <div class="roi-result-lbl">Ваши потери от текучки в год</div>
+          <div class="roi-result-val" id="r-losses">—</div>
+        </div>
+        <hr class="roi-divider">
+        <div class="roi-result-row">
+          <div class="roi-result-lbl">Стоимость DataPeople в год</div>
+          <div class="roi-result-val small" id="r-cost">—</div>
+        </div>
+        <div class="roi-result-row">
+          <div class="roi-result-lbl">Экономия после внедрения</div>
+          <div class="roi-result-val" id="r-save">—</div>
+        </div>
+        <hr class="roi-divider">
+        <div class="roi-result-row">
+          <div class="roi-result-lbl">Ваш ROI</div>
+          <div class="roi-result-val" id="r-roi">—</div>
+        </div>
+        <div class="roi-cta">
+          <a href="#demo" class="btn-pri" style="display:inline-block;font-size:.9rem;padding:.75rem 1.6rem">Запросить демо с расчётом →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="logos-in">
+    <div class="logos-lbl">Нам доверяют 78 компаний, среди них</div>
+    <div class="logos-row">
+      <span class="lph">Крупная госкорпорация</span>
+      <span class="lph">Федеральный банк</span>
+      <span class="lph">Розничная сеть 50 000+</span>
+      <span class="lph">Телеком-оператор</span>
+      <span class="lph">Страховая компания</span>
+      <span class="lph">Девелопер</span>
+    </div>
+  </div>
+</div>
+
+<!-- CASES -->
+<section class="cases">
+  <div class="sec-inner">
+    <div class="eyebrow">Реальные результаты</div>
+    <h2 class="sec-title fu">Клиенты, следующие нашим рекомендациям, снижают текучку на 34% за 6 месяцев</h2>
+    <div class="cases-grid" style="grid-template-columns:1fr;max-width:600px">
+      <div class="case-card fu">
+        <div class="case-logo"><span>⚛️</span> Росатом</div>
+        <div class="case-stat">47 млн руб.</div>
+        <p class="case-desc">Текучесть упала с 18% до 11% за 8 месяцев. DataPeople выявил ключевые зоны риска в производственных подразделениях и предложил конкретные меры удержания.</p>
+        <span class="case-tag">12 000 сотрудников · 8 месяцев</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="tcard fu">
+    <div class="stars">★★★★★</div>
+    <p class="tquote">
+      «За 8 месяцев работы с DataPeople текучесть в наших производственных подразделениях упала <span class="hl">с 18% до 11%</span>. Это 47 миллионов рублей, которые остались в компании.»
+    </p>
+    <div class="tauthor">
+      <div class="tavatar">HR</div>
+      <div>
+        <div class="taname">HR-директор</div>
+        <div class="tarole">Росатом · 12 000 сотрудников</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DATAPEOPLE -->
+<section class="why">
+  <div class="sec-inner">
+    <div class="eyebrow">Наши преимущества</div>
+    <h2 class="sec-title fu">Почему выбирают DataPeople</h2>
+    <div class="why-grid">
+      <div class="why-card fu">
+        <div class="why-icon">🇷🇺</div>
+        <div>
+          <div class="why-title">Данные на российских серверах</div>
+          <p class="why-desc">Критично для госкорпораций, банков и компаний с требованиями к локализации данных. Никаких серверов за рубежом.</p>
+        </div>
+      </div>
+      <div class="why-card fu" style="transition-delay:.1s">
+        <div class="why-icon">🤖</div>
+        <div>
+          <div class="why-title">Модель обучена на российских данных</div>
+          <p class="why-desc">Точность 84% на российском рынке труда. Модель обучена на данных 847 000 сотрудников российских компаний — специфика рынка имеет значение.</p>
+        </div>
+      </div>
+      <div class="why-card fu" style="transition-delay:.15s">
+        <div class="why-icon">🔗</div>
+        <div>
+          <div class="why-title">Интеграция с 1С:ЗУП</div>
+          <p class="why-desc">80% наших клиентов используют 1С. Подключаем за 3 дня без участия вашего IT-отдела. Никаких ручных выгрузок.</p>
+        </div>
+      </div>
+      <div class="why-card fu" style="transition-delay:.2s">
+        <div class="why-icon">💰</div>
+        <div>
+          <div class="why-title">От 350 руб./сотрудник/месяц</div>
+          <p class="why-desc">Прозрачное ценообразование без скрытых платежей. Среднее соотношение стоимость/результат — ROI 6× уже в первый год.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="integrations">
+  <div class="sec-inner" style="text-align:center">
+    <div class="eyebrow">Интеграции</div>
+    <h2 class="sec-title fu" style="max-width:100%;text-align:center">Подключается к вашим системам за 3 дня</h2>
+    <div class="int-row fu">
+      <div class="int-chip"><span class="int-chip-icon">📗</span> 1С:ЗУП</div>
+      <div class="int-chip"><span class="int-chip-icon">🏢</span> SAP HR</div>
+      <div class="int-chip"><span class="int-chip-icon">🟦</span> Bitrix24</div>
+      <div class="int-chip"><span class="int-chip-icon">💬</span> Slack</div>
+      <div class="int-chip"><span class="int-chip-icon">📧</span> Корпоративная почта</div>
+    </div>
+    <p class="int-note fu">Автоматическое сопоставление полей — 94% с первого раза. Не нужен IT-отдел.</p>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section class="cta" id="demo">
+  <div class="cta-in">
+    <div class="eyebrow">Начать</div>
+    <h2 class="fu">Оставьте заявку<br>на демо</h2>
+    <p class="cta-sub fu">Покажем платформу на ваших реальных данных. Без скучных презентаций — только то, что важно для вашей компании.</p>
+    <div class="form-card fu">
+      <form id="demo-form" action="https://formspree.io/f/xykblnoq" method="POST">
+        <div class="fgrp">
+          <label class="flbl" for="fname">Имя</label>
+          <input class="finput" type="text" id="fname" name="name" placeholder="Ваше имя" required>
+        </div>
+        <div class="fgrp">
+          <label class="flbl" for="femail">Email</label>
+          <input class="finput" type="email" id="femail" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="fgrp">
+          <label class="flbl" for="fcompany">Компания</label>
+          <input class="finput" type="text" id="fcompany" name="company" placeholder="Название компании" required>
+        </div>
+        <input type="hidden" name="roi_employees" id="h-emp">
+        <input type="hidden" name="roi_salary" id="h-sal">
+        <input type="hidden" name="roi_turnover" id="h-turn">
+        <input type="hidden" name="roi_losses" id="h-losses">
+        <input type="hidden" name="roi_savings" id="h-save">
+        <input type="hidden" name="roi_result" id="h-roi">
+        <button type="submit" class="fsubmit" id="submit-btn">Запросить демо →</button>
+        <p class="fnote">Ответим в течение 24 часов. Никакого спама.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 DataPeople · AI HR Analytics · <a href="mailto:hello@datapeople.io">hello@datapeople.io</a></p>
+</footer>
+
+<!-- YUNI — Chief Happiness Officer (обязательный элемент брендбука) -->
+<div class="yuni" title="Yuni — Chief Happiness Officer">
+  🦄
+  <span class="yuni-label">Yuni</span>
+</div>
+
+<script>
+// ── Scroll fade-up ──────────────────────────────────────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: .14 });
+document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+// ── ROI Calculator ──────────────────────────────────────────────────────
+function fmtRub(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',') + ' млн руб.';
+  return Math.round(n).toLocaleString('ru-RU') + ' руб.';
+}
+function calcROI() {
+  const emp  = parseFloat(document.getElementById('roi-emp').value)  || 0;
+  const sal  = parseFloat(document.getElementById('roi-sal').value)  || 0;
+  const turn = parseFloat(document.getElementById('roi-turn').value) || 0;
+  if (!emp || !sal || !turn) return;
+  const losses  = emp * (turn / 100) * sal * 12 * 1.5;
+  const dp_cost = emp * 350 * 12;
+  const savings = losses * 0.34;
+  const roi     = savings / dp_cost;
+  document.getElementById('r-losses').textContent = fmtRub(losses);
+  document.getElementById('r-cost').textContent   = fmtRub(dp_cost);
+  document.getElementById('r-save').textContent   = fmtRub(savings);
+  document.getElementById('r-roi').textContent    = roi.toFixed(1).replace('.', ',') + '×';
+}
+['roi-emp','roi-sal','roi-turn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', calcROI);
+});
+calcROI();
+
+// ── Form submit ─────────────────────────────────────────────────────────
+document.getElementById('demo-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // Populate ROI hidden fields before sending
+  const emp  = document.getElementById('roi-emp')  ? document.getElementById('roi-emp').value  : '';
+  const sal  = document.getElementById('roi-sal')  ? document.getElementById('roi-sal').value  : '';
+  const turn = document.getElementById('roi-turn') ? document.getElementById('roi-turn').value : '';
+  document.getElementById('h-emp').value    = emp  ? emp + ' сотр.'  : '';
+  document.getElementById('h-sal').value    = sal  ? sal + ' руб./мес.' : '';
+  document.getElementById('h-turn').value   = turn ? turn + '%' : '';
+  document.getElementById('h-losses').value = document.getElementById('r-losses').textContent;
+  document.getElementById('h-save').value   = document.getElementById('r-save').textContent;
+  document.getElementById('h-roi').value    = document.getElementById('r-roi').textContent;
+  const btn = document.getElementById('submit-btn');
+  const data = new FormData(this);
+  btn.textContent = 'Отправляем...';
+  btn.disabled = true;
+  fetch('https://formspree.io/f/xykblnoq', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    .then(r => {
+      if (r.ok) {
+        btn.textContent = '✓ Заявка отправлена!';
+        btn.style.opacity = '0.75';
+        document.getElementById('demo-form').reset();
+      } else {
+        btn.textContent = 'Ошибка — попробуйте ещё раз';
+        btn.disabled = false;
+      }
+    })
+    .catch(() => { btn.textContent = 'Ошибка — попробуйте ещё раз'; btn.disabled = false; });
+});
+</script>
+</body>
+</html>
